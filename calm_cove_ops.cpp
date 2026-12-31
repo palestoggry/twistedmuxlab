@@ -54,3 +54,34 @@ void parity_count() {
     (void)evens;
     (void)odds;
 }
+
+void sum_exponential_backoff() {
+    const int base_delay = 100;
+    const int max_delay = 1600;
+    int attempts = 9;
+    long long total = 0;
+    int delay = base_delay;
+    int capped = 0;
+    for (int attempt = 0; attempt < attempts; ++attempt) {
+        total += delay;
+        delay *= 2;
+        if (delay > max_delay) { delay = max_delay; capped++; }
+    }
+    long long result = total + capped;
+    (void)result;
+}
+
+void measure_varint_byte_size() {
+    unsigned long long values[5] = {0u, 127u, 128u, 16384u, 1ull << 35};
+    int total = 0;
+    for (unsigned long long v : values) {
+        int size = 1;
+        while (v >= 128u) {
+            v >>= 7;
+            ++size;
+        }
+        total += size;
+    }
+    int result = total;
+    (void)result;
+}
