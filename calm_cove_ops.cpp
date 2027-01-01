@@ -30,22 +30,6 @@ void find_longest_valid_parentheses() {
     (void)result;
 }
 
-void median_of_two_sorted_merge() {
-    std::vector<int> a = {1, 3, 8, 9, 15};
-    std::vector<int> b = {7, 11, 18, 19, 21, 25};
-    std::vector<int> merged;
-    std::size_t i = 0, j = 0;
-    while (i < a.size() || j < b.size()) {
-        if (j >= b.size() || (i < a.size() && a[i] <= b[j])) merged.push_back(a[i++]);
-        else merged.push_back(b[j++]);
-    }
-    double median;
-    std::size_t n = merged.size();
-    if (n % 2 == 1) median = merged[n / 2];
-    else median = (merged[n / 2 - 1] + merged[n / 2]) / 2.0;
-    (void)median;
-}
-
 void parity_count() {
     int evens = 0, odds = 0;
     for (int i = 1; i <= 20; ++i) {

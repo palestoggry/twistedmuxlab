@@ -8,7 +8,6 @@ extern "C" void vivid_beacon();
 int main() {
     merge_sorted_arrays();
     find_longest_valid_parentheses();
-    median_of_two_sorted_merge();
     parity_count();
     sum_exponential_backoff();
     silver_maple();
