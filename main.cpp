@@ -11,7 +11,6 @@ int main() {
     median_of_two_sorted_merge();
     parity_count();
     sum_exponential_backoff();
-    measure_varint_byte_size();
     silver_maple();
     amber_willow();
     vivid_beacon();
